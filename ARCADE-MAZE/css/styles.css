@@ -534,8 +534,8 @@ canvas {
   grid-template-rows: repeat(3, 48px);
   justify-content: center;
   gap: 8px;
-  user-select: none;
   -webkit-user-select: none;
+  user-select: none;
   touch-action: none;
 }
 
@@ -678,39 +678,36 @@ canvas {
 
   .hud {
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
   }
 
-  .hud-item {
-    padding: 10px 8px;
-    text-align: center;
+  .canvas-frame {
+    padding: 6px;
   }
 
-  .sound-button,
-  .pause-button {
-    padding: 10px 8px;
-    text-align: center;
-  }
-
-  .hud-item span,
-  .sound-button span,
-  .pause-button span {
-    font-size: 0.65rem;
+  canvas {
+    width: min(100%, 92vw);
   }
 
   .touch-controls {
     display: grid;
+    margin-top: 10px;
   }
 
-  canvas {
-    width: min(100%, 42vh);
+  .main-menu-actions {
+    width: 100%;
   }
 
-  .difficulty-options {
-    grid-template-columns: 1fr;
-  }
-
+  .difficulty-options,
   .theme-options {
     grid-template-columns: 1fr;
+  }
+
+  .menu-section-title {
+    font-size: 2rem;
+  }
+
+  .play-button,
+  .menu-button {
+    width: 100%;
   }
 }

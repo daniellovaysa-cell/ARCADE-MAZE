@@ -49,7 +49,7 @@ El proyecto usa rutas relativas:
 
 Para Netlify no hace falta configurar build command. Si el repositorio contiene estos archivos en la raiz del sitio, usar:
 
-- Build command: vacio
+- Build command: none
 - Publish directory: `.`
 
 ## Autor
