@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arcade Maze es un juego web retro arcade con laberinto, enemigos, niveles, sonido, temas visuales y controles tactiles creado con HTML, CSS, JavaScript y Canvas API.">
+  <meta property="og:title" content="Arcade Maze">
+  <meta property="og:description" content="Juego web arcade retro con estetica neon, dificultad configurable, record local y personalizacion visual.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="favicon.svg">
+  <meta name="author" content="Daniel Lovaysa">
+  <meta name="theme-color" content="#090812">
+  <title>Arcade Maze | Juego web arcade retro</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section id="startScreen" class="start-screen" aria-labelledby="gameTitle">
+      <div class="start-panel">
+        <section id="mainMenuPanel" class="menu-panel menu-panel--active" aria-labelledby="gameTitle">
+          <p class="eyebrow">Arcade Neon</p>
+          <h1 id="gameTitle">Arcade Maze</h1>
+          <p class="intro">Laberinto retro, luces neon y reflejos rapidos.</p>
+          <div class="main-menu-actions">
+            <button id="playButton" class="menu-button menu-button--primary" type="button">Jugar</button>
+            <button id="settingsButton" class="menu-button" type="button">Configuracion</button>
+            <button id="creditsButton" class="menu-button" type="button">Creditos</button>
+          </div>
+        </section>
+
+        <section id="settingsPanel" class="menu-panel" aria-labelledby="settingsTitle">
+          <p class="eyebrow">Ajustes</p>
+          <h2 id="settingsTitle" class="menu-section-title">Configuracion</h2>
+          <ul class="instructions">
+            <li>Usa Flechas o WASD para moverte</li>
+            <li>En celular usa los botones tactiles</li>
+            <li>Recolecta todos los puntos</li>
+            <li>Evita los enemigos</li>
+          </ul>
+          <div class="difficulty-select" aria-label="Seleccion de dificultad">
+            <p class="difficulty-select__label">Dificultad</p>
+            <div class="difficulty-options">
+              <button class="difficulty-button" type="button" data-difficulty="easy">Facil</button>
+              <button class="difficulty-button is-selected" type="button" data-difficulty="normal">Normal</button>
+              <button class="difficulty-button" type="button" data-difficulty="hard">Dificil</button>
+            </div>
+          </div>
+          <div class="theme-select" aria-label="Seleccion de tema visual">
+            <p class="theme-select__label">Tema visual</p>
+            <div class="theme-options">
+              <button class="theme-button is-selected" type="button" data-theme="classic">Neon Classic</button>
+              <button class="theme-button" type="button" data-theme="cyber">Cyber Blue</button>
+              <button class="theme-button" type="button" data-theme="toxic">Toxic Green</button>
+              <button class="theme-button" type="button" data-theme="sunset">Sunset Arcade</button>
+            </div>
+          </div>
+          <button id="settingsBackButton" class="menu-button" type="button">Volver</button>
+        </section>
+
+        <section id="creditsPanel" class="menu-panel" aria-labelledby="creditsTitle">
+          <p class="eyebrow">Creditos</p>
+          <h2 id="creditsTitle" class="menu-section-title">Arcade Maze</h2>
+          <div class="credits-list">
+            <p><span>Desarrollado por</span><strong>Daniel Lovaysa</strong></p>
+            <p><span>Tecnologia</span><strong>HTML, CSS, JavaScript y Canvas API</strong></p>
+          </div>
+          <p class="credits-copy">
+            Proyecto web arcade desarrollado como practica de programacion y diseno de videojuegos.
+          </p>
+          <button id="creditsBackButton" class="menu-button" type="button">Volver</button>
+        </section>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="game-screen is-hidden" aria-label="Juego Retro Maze">
+      <header class="hud" aria-label="Estado del juego">
+        <div class="hud-item">
+          <span>Score</span>
+          <strong id="scoreValue">0</strong>
+          <em id="newRecordBadge" class="new-record-badge is-hidden">Nuevo r&eacute;cord</em>
+        </div>
+        <div class="hud-item">
+          <span>R&eacute;cord</span>
+          <strong id="highScoreValue">0</strong>
+        </div>
+        <div class="hud-item">
+          <span>Vidas</span>
+          <strong id="livesValue">3</strong>
+        </div>
+        <div class="hud-item">
+          <span>Nivel</span>
+          <strong id="levelValue">1</strong>
+        </div>
+        <button id="soundButton" class="sound-button" type="button" aria-pressed="false">
+          <span>Sonido</span>
+          <strong id="soundValue">On</strong>
+        </button>
+        <button id="pauseButton" class="pause-button" type="button">
+          <span>Pausa</span>
+          <strong>P</strong>
+        </button>
+      </header>
+
+      <div class="canvas-frame">
+        <canvas id="gameCanvas" width="672" height="744">
+          Tu navegador no soporta Canvas API.
+        </canvas>
+        <div id="levelCompleteOverlay" class="level-complete is-hidden" aria-live="polite">
+          <div class="level-complete__panel">
+            <p class="eyebrow">Ruta despejada</p>
+            <h2>Nivel completado</h2>
+            <p>Preparando siguiente nivel...</p>
+          </div>
+        </div>
+        <div id="pauseOverlay" class="pause-overlay is-hidden" aria-live="polite">
+          <div class="pause-overlay__panel">
+            <p class="eyebrow">Juego detenido</p>
+            <h2>Pausa</h2>
+            <div class="pause-actions">
+              <button id="continueButton" class="play-button" type="button">Continuar</button>
+              <button id="pauseRestartButton" class="play-button play-button--secondary" type="button">Reiniciar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="touch-controls" aria-label="Controles tactiles">
+        <button class="touch-button touch-button--up" type="button" data-direction="up" aria-label="Arriba">&uarr;</button>
+        <button class="touch-button touch-button--left" type="button" data-direction="left" aria-label="Izquierda">&larr;</button>
+        <button class="touch-button touch-button--right" type="button" data-direction="right" aria-label="Derecha">&rarr;</button>
+        <button class="touch-button touch-button--down" type="button" data-direction="down" aria-label="Abajo">&darr;</button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
